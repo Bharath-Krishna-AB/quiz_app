@@ -190,6 +190,66 @@ body {
   animation: fadeSlideUp 0.32s ease both;
 }
 
+/* Global correct/wrong markers (also applied to .btn.correct/.btn.wrong) */
+.correct,
+.btn.correct {
+  position: relative;
+  animation: pop 0.18s ease both;
+}
+.correct::after,
+.btn.correct::after {
+  content: "✓";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(124, 199, 137, 0.12);
+  color: #1f7a3a;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(124, 199, 137, 0.06);
+}
+
+.wrong,
+.btn.wrong {
+  position: relative;
+  animation: pop 0.18s ease both;
+}
+.wrong::after,
+.btn.wrong::after {
+  content: "✕";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 107, 107, 0.08);
+  color: #8d2a2a;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 107, 107, 0.04);
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(4px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 /* Small visually hidden utility */
 .sr-only {
   position: absolute;
